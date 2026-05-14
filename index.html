@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IRON PULSE FITNESS</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+  rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0a0a0a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:22px 10%;
+
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(12px);
+
+      z-index:1000;
+
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo{
+      font-size:1.7rem;
+      font-weight:800;
+      color:#ff3c00;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#ff3c00;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.85)),
+      url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1974&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      align-items:center;
+
+      padding:0 10%;
+    }
+
+    .hero-content{
+      max-width:700px;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero-content h1{
+      font-size:5rem;
+      line-height:1.1;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+
+    .hero-content span{
+      color:#ff3c00;
+    }
+
+    .hero-content p{
+      color:#d0d0d0;
+      line-height:1.9;
+      margin-bottom:35px;
+      font-size:1.05rem;
+    }
+
+    .btn{
+      display:inline-block;
+
+      padding:15px 35px;
+
+      border:none;
+      border-radius:40px;
+
+      background:#ff3c00;
+      color:white;
+
+      font-size:1rem;
+      font-weight:600;
+
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 25px rgba(255,60,0,0.4);
+    }
+
+    /* SECTION */
+
+    section{
+      padding:90px 10%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:2.8rem;
+      margin-bottom:60px;
+    }
+
+    .title span{
+      color:#ff3c00;
+    }
+
+    /* FEATURES */
+
+    .features{
+      background:#111;
+    }
+
+    .features-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .feature-card{
+      background:#181818;
+      padding:35px;
+      border-radius:20px;
+      transition:0.3s;
+    }
+
+    .feature-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(255,60,0,0.12);
+    }
+
+    .feature-card i{
+      font-size:2rem;
+      color:#ff3c00;
+      margin-bottom:20px;
+    }
+
+    .feature-card h3{
+      margin-bottom:15px;
+    }
+
+    .feature-card p{
+      color:#cfcfcf;
+      line-height:1.8;
+    }
+
+    /* TRAINERS */
+
+    .trainers{
+      background:#0a0a0a;
+    }
+
+    .trainers-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .trainer-card{
+      background:#181818;
+      border-radius:22px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .trainer-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(255,60,0,0.12);
+    }
+
+    .trainer-card img{
+      width:100%;
+      height:350px;
+      object-fit:cover;
+    }
+
+    .trainer-content{
+      padding:25px;
+      text-align:center;
+    }
+
+    .trainer-content h3{
+      margin-bottom:10px;
+    }
+
+    .trainer-content p{
+      color:#cfcfcf;
+    }
+
+    /* PRICING */
+
+    .pricing{
+      background:#111;
+    }
+
+    .pricing-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .price-card{
+      background:#181818;
+      padding:40px 30px;
+      border-radius:22px;
+
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .price-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(255,60,0,0.12);
+    }
+
+    .price-card h3{
+      margin-bottom:20px;
+    }
+
+    .price{
+      font-size:3rem;
+      color:#ff3c00;
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .price-card p{
+      color:#cfcfcf;
+      margin-bottom:12px;
+    }
+
+    /* CTA */
+
+    .cta{
+      text-align:center;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1974&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+    }
+
+    .cta h2{
+      font-size:3rem;
+      margin-bottom:20px;
+    }
+
+    .cta span{
+      color:#ff3c00;
+    }
+
+    .cta p{
+      color:#d0d0d0;
+      line-height:1.9;
+      max-width:700px;
+      margin:auto;
+      margin-bottom:35px;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      text-align:center;
+      background:#0a0a0a;
+    }
+
+    .socials{
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      margin-top:25px;
+    }
+
+    .socials a{
+      width:50px;
+      height:50px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      border-radius:50%;
+
+      background:#181818;
+      color:#ff3c00;
+
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#ff3c00;
+      color:white;
+      transform:translateY(-5px);
+    }
+
+    /* POPUP */
+
+    .popup{
+      position:fixed;
+      top:0;
+      left:0;
+
+      width:100%;
+      height:100%;
+
+      background:rgba(0,0,0,0.85);
+
+      display:none;
+      justify-content:center;
+      align-items:center;
+
+      z-index:2000;
+    }
+
+    .popup-content{
+      background:#181818;
+
+      width:90%;
+      max-width:450px;
+
+      padding:40px;
+      border-radius:22px;
+
+      position:relative;
+
+      animation:fadeUp 0.5s ease;
+    }
+
+    .popup-content h2{
+      text-align:center;
+      margin-bottom:25px;
+      color:#ff3c00;
+    }
+
+    .popup-content form{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .popup-content input,
+    .popup-content select{
+
+      padding:14px;
+
+      border:none;
+      outline:none;
+
+      border-radius:12px;
+
+      background:#222;
+      color:white;
+    }
+
+    .popup-content button{
+      padding:14px;
+
+      border:none;
+
+      border-radius:30px;
+
+      background:#ff3c00;
+      color:white;
+
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .popup-content button:hover{
+      background:#ff5722;
+    }
+
+    .close-btn{
+      position:absolute;
+      top:15px;
+      right:20px;
+
+      font-size:1.8rem;
+      cursor:pointer;
+    }
+
+    /* SUCCESS MESSAGE */
+
+    .success-message{
+      display:none;
+      text-align:center;
+    }
+
+    .success-message i{
+      font-size:4rem;
+      color:#00c853;
+      margin-bottom:20px;
+    }
+
+    .success-message h2{
+      margin-bottom:15px;
+    }
+
+    .success-message p{
+      color:#cfcfcf;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:25px;
+      background:#050505;
+      color:#8d8d8d;
+    }
+
+    /* ANIMATION */
+
+    @keyframes fadeUp{
+
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        gap:18px;
+      }
+
+      .hero{
+        justify-content:center;
+        text-align:center;
+      }
+
+      .hero-content h1{
+        font-size:3rem;
+      }
+
+      section{
+        padding:80px 7%;
+      }
+
+      .cta h2{
+        font-size:2.2rem;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      IRON PULSE
+    </div>
+
+    <ul>
+
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>
+        Build Your <span>Strongest</span> Version
+      </h1>
+
+      <p>
+        Elite training programs, expert trainers,
+        modern equipment and powerful transformation.
+      </p>
+
+      <button class="btn"
+      onclick="openPopup('General Membership')">
+
+        Join Now
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section class="features" id="features">
+
+    <h2 class="title">
+      Why Choose <span>Us</span>
+    </h2>
+
+    <div class="features-container">
+
+      <div class="feature-card">
+
+        <i class="fa-solid fa-dumbbell"></i>
+
+        <h3>Modern Equipment</h3>
+
+        <p>
+          Premium machines and world class gym environment.
+        </p>
+
+      </div>
+
+      <div class="feature-card">
+
+        <i class="fa-solid fa-fire"></i>
+
+        <h3>Fat Burning Programs</h3>
+
+        <p>
+          Intense workouts crafted for faster results.
+        </p>
+
+      </div>
+
+      <div class="feature-card">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        <h3>Professional Trainers</h3>
+
+        <p>
+          Certified trainers providing personalized plans.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TRAINERS -->
+
+  <section class="trainers" id="trainers">
+
+    <h2 class="title">
+      Expert <span>Trainers</span>
+    </h2>
+
+    <div class="trainers-container">
+
+      <div class="trainer-card">
+
+        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1974&auto=format&fit=crop">
+
+        <div class="trainer-content">
+
+          <h3>Michael Carter</h3>
+
+          <p>Strength Coach</p>
+
+        </div>
+
+      </div>
+
+      <div class="trainer-card">
+
+        <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?q=80&w=1974&auto=format&fit=crop">
+
+        <div class="trainer-content">
+
+          <h3>Emma Williams</h3>
+
+          <p>Fitness Specialist</p>
+
+        </div>
+
+      </div>
+
+      <div class="trainer-card">
+
+        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1974&auto=format&fit=crop">
+
+        <div class="trainer-content">
+
+          <h3>Daniel Brooks</h3>
+
+          <p>Bodybuilding Expert</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRICING -->
+
+  <section class="pricing" id="pricing">
+
+    <h2 class="title">
+      Membership <span>Plans</span>
+    </h2>
+
+    <div class="pricing-container">
+
+      <div class="price-card">
+
+        <h3>Basic</h3>
+
+        <div class="price">$29</div>
+
+        <p>Gym Access</p>
+        <p>Workout Plans</p>
+        <p>Locker Facility</p>
+
+        <br>
+
+        <button class="btn"
+        onclick="openPopup('Basic Plan')">
+
+          Choose Plan
+
+        </button>
+
+      </div>
+
+      <div class="price-card">
+
+        <h3>Premium</h3>
+
+        <div class="price">$59</div>
+
+        <p>Personal Trainer</p>
+        <p>Nutrition Guidance</p>
+        <p>Premium Access</p>
+
+        <br>
+
+        <button class="btn"
+        onclick="openPopup('Premium Plan')">
+
+          Choose Plan
+
+        </button>
+
+      </div>
+
+      <div class="price-card">
+
+        <h3>Elite</h3>
+
+        <div class="price">$99</div>
+
+        <p>VIP Access</p>
+        <p>Custom Programs</p>
+        <p>24/7 Support</p>
+
+        <br>
+
+        <button class="btn"
+        onclick="openPopup('Elite Plan')">
+
+          Choose Plan
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <h2>
+      Transform Your <span>Body & Mind</span>
+    </h2>
+
+    <p>
+      Join Iron Pulse Fitness and experience elite workouts.
+    </p>
+
+    <button class="btn"
+    onclick="openPopup('Transformation Program')">
+
+      Start Today
+
+    </button>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <h2 class="title">
+      Follow <span>Iron Pulse</span>
+    </h2>
+
+    <p>
+      Stay connected for workouts and transformations.
+    </p>
+
+    <div class="socials">
+
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+
+    </div>
+
+  </section>
+
+  <!-- POPUP -->
+
+  <div class="popup" id="popup">
+
+    <div class="popup-content">
+
+      <span class="close-btn"
+      onclick="closePopup()">
+
+        &times;
+
+      </span>
+
+      <!-- FORM SECTION -->
+
+      <div id="formSection">
+
+        <h2 id="popupTitle">
+          Join Iron Pulse
+        </h2>
+
+        <form id="membershipForm"
+        onsubmit="submitForm(event)">
+
+          <input type="text"
+          placeholder="Your Name"
+          required>
+
+          <input type="email"
+          placeholder="Your Email"
+          required>
+
+          <input type="tel"
+          placeholder="Phone Number"
+          required>
+
+          <select required id="planSelect">
+
+            <option value="">
+              Select Plan
+            </option>
+
+            <option value="Basic Plan">
+              Basic Plan
+            </option>
+
+            <option value="Premium Plan">
+              Premium Plan
+            </option>
+
+            <option value="Elite Plan">
+              Elite Plan
+            </option>
+
+          </select>
+
+          <button type="submit">
+            Submit Membership
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+
+      <div class="success-message"
+      id="successMessage">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <h2>
+          Membership Request Sent!
+        </h2>
+
+        <p>
+          Thank you for joining Iron Pulse Fitness.
+        </p>
+
+        <button class="btn"
+        onclick="closePopup()">
+
+          Close
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Iron Pulse Fitness
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function openPopup(plan){
+
+      // OPEN POPUP
+
+      document.getElementById("popup").style.display =
+      "flex";
+
+      // UPDATE TITLE
+
+      document.getElementById("popupTitle").innerText =
+      "Join " + plan;
+
+      // SHOW FORM
+
+      document.getElementById("formSection").style.display =
+      "block";
+
+      // HIDE SUCCESS MESSAGE
+
+      document.getElementById("successMessage").style.display =
+      "none";
+
+      // RESET FORM
+
+      document.getElementById("membershipForm").reset();
+
+      // AUTO SELECT PLAN
+
+      const selectPlan =
+      document.getElementById("planSelect");
+
+      if(plan === "Basic Plan"){
+
+        selectPlan.value = "Basic Plan";
+
+      }
+
+      else if(plan === "Premium Plan"){
+
+        selectPlan.value = "Premium Plan";
+
+      }
+
+      else if(plan === "Elite Plan"){
+
+        selectPlan.value = "Elite Plan";
+
+      }
+
+      else{
+
+        selectPlan.value = "";
+
+      }
+
+    }
+
+    function closePopup(){
+
+      document.getElementById("popup").style.display =
+      "none";
+
+    }
+
+    function submitForm(event){
+
+      event.preventDefault();
+
+      // HIDE FORM
+
+      document.getElementById("formSection").style.display =
+      "none";
+
+      // SHOW SUCCESS MESSAGE
+
+      document.getElementById("successMessage").style.display =
+      "block";
+
+    }
+
+  </script>
+
+</body>
+
+</html>
